@@ -16,12 +16,16 @@ export class QueryStudName extends LitElement {
       dialog: { type: Boolean },
       studDatas: { type: Array },
       selectStuds: { type: Array },
+      _inputKeyword: { type: String },
     }
   }
 
   constructor() {
     super()
     this.dialog = false
+    this.studDatas = [];
+    this.selectStuds = [];
+    this._inputKeyword = '';
   }
 
   dialogRef = createRef();
@@ -29,13 +33,16 @@ export class QueryStudName extends LitElement {
   render() {
     return html`     
      <dialog ${ref(this.dialogRef)}>
-        <h1>hello</h1>
-        <br/>
-        <button @click=${() => this.dialog = false}>close</button>
+        <input style='padding:5px;margin-bottom:5px'  @input=${e => this._inputKeyword = e.target.value} type='text' placeholder='輸入學生姓名' />
+        <div>
+          <button @click=${this._handleConfirm}>確定</button>
+          <button @click=${() => this.dialog = false}>關閉</button>
+        </div>
         <div>
           ${this.studDatas?.map(stud => html`<input @change=${this._handleStudSelect} type='checkbox' .value=${stud.no}>${stud.name}</input>`)}
         </div>
      </dialog>
+     ${this.selectStuds?.map(stud => html`<div>${stud.no}</div>`)}
     `
   }
 
@@ -49,7 +56,24 @@ export class QueryStudName extends LitElement {
   }
 
   _handleStudSelect(e) {
-    debugger;
+    this.selectStuds = e.target.checked 
+                      ? [...this.selectStuds,this.studDatas.find(stud => stud.no === e.target.value)] 
+                      : this.selectStuds.filter(stud => stud.no !== e.target.value);
+  }
+
+  _selectStudsNames(){
+    return this.selectStuds.map(stud => stud.name.trim()).join(',');
+  }
+
+  _selectStudsNos(){
+    return this.selectStuds.map(stud => stud.no.trim()).join(',');
+  }
+
+  _handleConfirm(){
+    this.dialog = false;
+    this.dispatchEvent(
+          new CustomEvent("confirm", { detail: {data:[...this.selectStuds],names:this._selectStudsNames(),nos:this._selectStudsNos()}, bubbles: true, composed: true })
+    )
   }
 
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vite-lit-querystudname</title>
+    <!-- <link rel="stylesheet" href="./src/index.css" /> -->
+    <script type="module" src="/src/query-stud-name.js"></script>
+  </head>
+  <body>    
+    <query-stud-name id="qn" ></query-stud-name>
+    <button id="b1">open dialog</button>
+
+    <script>
+      document.getElementById('b1').addEventListener('click', () => {
+        const dialog = JSON.parse(document.getElementById('qn').dialog);
+        document.getElementById('qn').dialog = JSON.stringify(!dialog);
+      });
+
+      document.getElementById('qn').studDatas = [
+        {no:'123', name: 'student1' },
+        {no:'124', name: 'student2' },
+        {no:'125', name: 'student3' },
+      ];
+      
+    </script>
+
+  </body>
+</html>

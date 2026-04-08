@@ -67,19 +67,8 @@ export class QueryStudName extends LitElement {
     }
   }
 
-  _handleStudSelect(e) {
-    // this.selectStuds = e.target.checked 
-    //                   ? [...this.selectStuds,this.studDatas.find(stud => stud.no === e.target.value)] 
-    //                   : this.selectStuds.filter(stud => stud.no !== e.target.value);
+  _handleStudSelect(e) {    
     this.selectStudNo = e.target.checked ? e.target.value : null;
-  }
-
-  _selectStudsNames(){
-    //return this.selectStuds.map(stud => stud.name.trim()).join(',');
-  }
-
-  _selectStudsNos(){
-    //return this.selectStuds.map(stud => stud.no.trim()).join(',');
   }
 
   _handleSearch(searchName){
@@ -104,10 +93,7 @@ export class QueryStudName extends LitElement {
           new CustomEvent("confirm", { detail: this.selectStudNo , bubbles: true, composed: true })
     )
   }
-
-
-
-  
+o 
 
 }
 

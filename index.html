@@ -13,19 +13,33 @@
     <button id="b1">open dialog</button>
 
     <script>
+
+      let dataset =[
+        {no:'123', name: '資工二甲 陳順花' },
+        {no:'124', name: '資工二甲 陳順治' },
+        {no:'125', name: '資工一甲 顏大鈞' },
+      ]
+
       document.getElementById('b1').addEventListener('click', () => {
         const dialog = JSON.parse(document.getElementById('qn').dialog);
         document.getElementById('qn').dialog = JSON.stringify(!dialog);
       });
 
-      document.getElementById('qn').studDatas = [
-        {no:'123', name: 'student1' },
-        {no:'124', name: 'student2' },
-        {no:'125', name: 'student3' },
-      ];
+
+
+      // document.getElementById('qn').studDatas = [
+      //   {no:'123', name: 'student1' },
+      //   {no:'124', name: 'student2' },
+      //   {no:'125', name: 'student3' },
+      // ];
 
       document.getElementById('qn').addEventListener('confirm', (e) => {
         console.log(e.detail);
+      })
+
+      document.getElementById('qn').addEventListener('search', (e) => {
+        document.getElementById('qn').studDatas = dataset.filter(stud => stud.name.includes(e.detail));
+        document.getElementById('qn').loading = false;
       })
       
     </script>
